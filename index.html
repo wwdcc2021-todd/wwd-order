@@ -10,8 +10,11 @@
 <meta name="application-name" content="WWD Order">
 <meta name="theme-color" content="#1f4e79">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="favicon.ico?v=127" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=127">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=127">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=127">
+<meta name="wwd-order-shell" content="order-shell o2 · 2026-12-18 · icons = Daily Check v146 apple-touch-icon">
 <title>WWD Order</title>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #1f4e79; overscroll-behavior: none; }
@@ -52,7 +55,8 @@
       m.style.display = 'block';
       return;
     }
-    frame.src = EXEC_URL;
+    /* o2: 把外殼網址上的查詢字串（例如 ?page=…&wwds=…）原樣轉給 iframe；沒有查詢字串時和原本一樣只載入 EXEC_URL。 */
+    frame.src = EXEC_URL + (location.search || '');
 
     /* V75 換頁橋接：App 頁面（在 Apps Script 的 googleusercontent iframe 裡）先送 {type:'wwd-shell-ping'}，
        外殼回 {type:'wwd-shell-hello'}；之後 App 換頁改送 {type:'wwd-nav', url}，外殼只換 iframe，畫面維持全螢幕。
